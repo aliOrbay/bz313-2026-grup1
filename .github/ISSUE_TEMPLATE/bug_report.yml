@@ -1,0 +1,51 @@
+name: "Bug Report"
+description: "Projede karşılaşılan bir hatayı bildirmek için."
+title: "[BUG] "
+labels: ["bug"]
+assignees: []
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Hata Açıklaması
+      description: Karşılaşılan hatayı açıklayın.
+      placeholder: Hata nedir?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Hatayı Tekrarlama Adımları
+      description: Hatayı yeniden oluşturmak için izlenen adımları yazın.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen Davranış
+      description: Normalde ne olması gerektiğini açıklayın.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Gerçekleşen Davranış
+      description: Bunun yerine ne olduğunu açıklayın.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Ek Bilgiler
+      description: Hata mesajları, ekran görüntüleri veya diğer bilgiler.
+    validations:
+      required: false

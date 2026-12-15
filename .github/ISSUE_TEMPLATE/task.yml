@@ -1,0 +1,54 @@
+name: "Task"
+description: "Proje kapsamında yapılacak bir görevi takip etmek için."
+title: "[TASK] "
+labels: ["task"]
+assignees: []
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Görev Açıklaması
+      description: Yapılacak görevi açık ve anlaşılır şekilde açıklayın.
+      placeholder: Görevin amacı ve kapsamı...
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Yapılacaklar
+      description: Görevin alt adımlarını listeleyin.
+      placeholder: |
+        - [ ] İlk adım
+        - [ ] İkinci adım
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kabul Kriterleri
+      description: Görevin tamamlanmış sayılması için gereken koşullar.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: İlgili Kilometre Taşı
+      options:
+        - KT1
+        - KT2
+        - KT3
+        - KT4
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Ek Bilgiler
+      description: İlgili dokümanlar, bağlantılar veya diğer bilgiler.
+    validations:
+      required: false
