@@ -1,0 +1,39 @@
+name: "Feature Request"
+description: "Projeye yeni bir özellik veya geliştirme önermek için."
+title: "[FEATURE] "
+labels: ["enhancement"]
+assignees: []
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: İlgili Problem
+      description: Önerilen özelliğin hangi ihtiyacı karşılayacağını açıklayın.
+      placeholder: Hangi problem çözülmek isteniyor?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Önerilen Çözüm
+      description: Eklenmesini istediğiniz özelliği açıklayın.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatifler
+      description: Değerlendirdiğiniz diğer çözüm önerileri.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Ek Bilgiler
+      description: Konuyla ilgili ek açıklamalar veya bağlantılar.
+    validations:
+      required: false
