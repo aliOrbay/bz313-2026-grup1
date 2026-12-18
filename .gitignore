@@ -69,3 +69,6 @@ coverage/
 *.db
 *.mdb
 *.ldb
+# Pytest ve test kapsamı çıktıları
+.pytest_cache/
+.coverage
