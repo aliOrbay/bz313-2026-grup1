@@ -715,6 +715,7 @@ class Senaryolar(unittest.TestCase):
     def test_71_bildirim_yeniden_deneme_ve_uyari(self):
         """FR-24, TC-06: servis kesintisinde randevu korunur; 5 dk arayla en fazla 3 deneme; sonra yönetim panelinde uyarı."""
         os.environ["NOVA_SMS_FAIL"] = "1"
+        con = None
         try:
             ozet, gun, _ = self._hazir(23, "10:00")
             rid = ozet["randevu_id"]
@@ -737,6 +738,8 @@ class Senaryolar(unittest.TestCase):
             self.assertGreaterEqual(yon.get("/api/admin/summary").json["basarisiz_bildirim"], 1)
             self.assertIn(rid, [x["randevu_id"] for x in yon.get("/api/admin/notifications/failed").json["items"]])
         finally:
+            if con is not None:
+                con.close()
             os.environ["NOVA_SMS_FAIL"] = "0"
         bid = sorgu("SELECT bildirim_id FROM bildirim_kuyrugu WHERE randevu_id=?", rid)[0][0]
         self.assertEqual(yon.post(f"/api/admin/notifications/{bid}/retry").status_code, 200)
