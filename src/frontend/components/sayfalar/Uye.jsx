@@ -1,5 +1,6 @@
 'use client';
 // Üye sayfaları: randevu sihirbazı (FR-10), randevularım (FR-14), uzman paneli (FR-16), parola sıfırlama
+import { DEMO, temizYol } from '@/lib/yol';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -14,7 +15,7 @@ import { Bekle, useVeri } from '@/components/sayfalar/Acik';
 /** Giriş/yetki bekçisi: oturum yoksa giriş penceresini açar, yanlış rol ise bilgi gösterir. */
 export function Bekci({ baslik, izin, children }) {
   const { kullanici, girisModal } = useUyg();
-  const yol = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const yol = typeof window !== 'undefined' ? temizYol(window.location.pathname) : '/';
   useEffect(() => { if (!kullanici) girisModal('giris', '', yol); }, []); // eslint-disable-line  (yalnızca sayfa ilk açıldığında; çıkış yapınca yeniden açılmasın)
   if (!kullanici) return <section className="bolum dar merkez"><h1>{baslik}</h1><p>Bu sayfayı görmek için oturum açmalısınız.</p><button type="button" className="dugme birincil" onClick={() => girisModal('giris', '', yol)}>Giriş Yap / Kayıt Ol</button></section>;
   if (!izin.includes(kullanici.rol)) return <section className="bolum dar merkez"><h1>{baslik}</h1><p>Bu bölüm hesabınız için uygun değil.</p>
