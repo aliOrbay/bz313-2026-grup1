@@ -1,4 +1,5 @@
 'use client';
+import { DEMO, temizYol } from '@/lib/yol';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, tokenAyarla } from '@/lib/api';
@@ -26,7 +27,7 @@ export default function GirisModal({ sekme: ilkSekme = 'giris', bilgi: ilkBilgi 
       if (donus && rol === 'uye') yonlendir.push(donus);
       else if (rol === 'uzman') yonlendir.push('/uzman-paneli/');
       else if (rol === 'on_buro' || rol === 'yonetici') yonlendir.push('/yonetim/');
-      else if (rol === 'uye' && location.pathname === '/') yonlendir.push('/randevularim/');
+      else if (rol === 'uye' && temizYol(location.pathname) === '/') yonlendir.push('/randevularim/');
     } catch (h) { setHata(h.message); }
   });
 

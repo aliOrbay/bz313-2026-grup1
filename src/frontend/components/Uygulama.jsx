@@ -1,4 +1,5 @@
 'use client';
+import { DEMO, temizYol } from '@/lib/yol';
 import { Suspense, createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -107,6 +108,7 @@ export default function Uygulama({ children }) {
   return (
     <Baglam.Provider value={deger}>
       <a className="atla" href="#icerik">İçeriğe geç</a>
+      {DEMO && <div className="demo-serit" role="note">Demo sürümü: veriler yalnızca bu tarayıcıda tutulur. Giriş için “Kayıtlı Üye” düğmesini kullanın.</div>}
       <header className="ust">
         <div className="kap ust-ic">
           <Link className="logo" href="/" aria-label="Nova Beauty ana sayfa"><span className="logo-isaret">N</span><span className="logo-yazi">Nova <em>Beauty</em></span></Link>

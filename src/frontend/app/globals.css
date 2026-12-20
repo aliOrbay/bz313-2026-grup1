@@ -277,3 +277,34 @@ label.onay{display:flex;align-items:flex-start;gap:10px;font-weight:400;min-heig
 
 /* Giriş yapmış kullanıcıda üst menü dar ekranda taşmasın */
 @media (min-width:861px) and (max-width:1500px){.kullanici-ad{display:none}.hesap{flex-wrap:nowrap}.ana-menu{gap:10px}.ana-menu li>a{padding-inline:8px}}
+
+/* Hizmet detay: fiyat/süre ve bilgi kutuları ayrı satırlarda, boşluklu */
+.detay-fiyat small{display:block;margin-top:4px;font:500 .9rem var(--sans,inherit);color:var(--soluk)}
+.bilgi-kutu strong{display:block;margin-bottom:6px}
+.bilgi-kutu span{display:block;line-height:1.55}
+
+/* Demo sürümü şeridi (yalnızca NEXT_PUBLIC_DEMO=1 derlemesinde görünür) */
+.demo-serit{background:#2b2230;color:#fff;text-align:center;font-size:.85rem;padding:8px 14px;line-height:1.4}
+
+/* görseller */
+.kart-gorsel{height:170px;overflow:hidden}.kart-resim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kart-gorsel .kat-etiket,.kart-gorsel .fiyat-etiket{z-index:1}
+.hero-resim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px}.hero-gorsel{overflow:hidden}.hero-rozet{z-index:1}
+.detay-kap{max-width:1180px}.detay-yerlesim{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:28px;align-items:start}
+.detay-yan{position:sticky;top:92px;display:flex;flex-direction:column;gap:16px}
+.detay-gorsel{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--golge)}.detay-gorsel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detay-yan-rozet{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:14px;padding:.7rem 1rem;display:flex;flex-direction:column;font-size:.9rem;color:var(--metin)}.detay-yan-rozet strong{color:var(--gul-koyu)}.detay-yan-rozet span{color:var(--soluk)}
+.detay-madde{list-style:none;margin:0;padding:16px 18px;background:#fff;border:1px solid var(--cizgi,#ead5d5);border-radius:16px;display:grid;gap:10px;font-size:.92rem}.detay-madde li{display:flex;gap:8px;align-items:center}
+@media (max-width:900px){.detay-yerlesim{grid-template-columns:1fr}.detay-yan{position:static;order:-1}.detay-gorsel{aspect-ratio:16/9}}
+
+/* öncesi / sonrası: yan yana */
+.karsilastir.yan-yana{display:grid;grid-template-columns:1fr 1fr;gap:3px;aspect-ratio:1.88/1;background:#fff;box-shadow:var(--golge)}
+.karsilastir.yan-yana .k-yarim{position:relative;overflow:hidden}.karsilastir.yan-yana img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;clip-path:none}
+.karsilastir.yan-yana .k-etiket{position:absolute;top:10px;left:10px;right:auto;bottom:auto}
+.kart-resim{object-position:50% 28%}.detay-gorsel img{object-position:50% 20%}
+
+.uygulama-liste{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.uygulama-liste li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--cizgi,#ead5d5);border-radius:14px;background:#fff}
+.uygulama-liste strong{display:block}.uygulama-liste small{color:var(--soluk)}.uyg-eylem{display:flex;gap:14px;align-items:center;white-space:nowrap}
+@media (max-width:640px){.uygulama-liste li{flex-direction:column;align-items:flex-start}}
+.izgara.iki{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}@media (max-width:700px){.izgara.iki{grid-template-columns:1fr}}

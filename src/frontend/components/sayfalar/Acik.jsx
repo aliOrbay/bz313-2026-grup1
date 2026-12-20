@@ -6,7 +6,9 @@ import { useSearchParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import { Ikon, FormHata, Yukleniyor, bas, tarihTR, tl } from '@/lib/yardim';
 import { useUyg } from '@/components/Uygulama';
-import { Cipler, HizmetKart, Karsilastir, KvkkOnay, Resim, YasalUyari, katKisa, useMesgul } from '@/components/ui';
+import { dosyaYolu, hizmetYolu } from '@/lib/yol';
+import { FotoResim, KategoriKart, KAT_TANITIM, galeriTek } from '@/components/ui';
+import { Cipler, HizmetKart, Karsilastir, KvkkOnay, Resim, YasalUyari, katIndeks, katKisa, useMesgul } from '@/components/ui';
 
 /** Veri yükleme kancası: {veri, hata, yukleniyor} */
 export function useVeri(yukle, bagimlilik = []) {
@@ -38,20 +40,20 @@ export function Anasayfa() {
           <p>Uzman kadromuzla cildinize ve vücudunuza özel bakım. Hizmeti, uzmanı ve saati kendiniz seçin; randevunuz anında onaylansın.</p>
           <div className="hero-dugme"><button type="button" className="dugme birincil buyuk" onClick={() => randevuBaslat()}>Çevrimiçi Randevu Al <Ikon ad="arrow" boyut={18} /></button>
             <Link className="dugme ikincil buyuk" href="/hizmetler/">Hizmetleri Keşfet</Link></div>
-          <dl className="istatistik"><div><dd>{kategoriler.length}</dd><dt>Hizmet Kategorisi</dt></div><div><dd>{hizmetler.length}</dd><dt>Alt İşlem</dt></div><div><dd>4 adım</dd><dt>Online Randevu</dt></div></dl></div>
-          <div className="hero-gorsel" aria-hidden="true"><div className="hero-kart"><Ikon ad="sparkle" boyut={64} /></div>
+          <dl className="istatistik"><div><dd>{kategoriler.length}</dd><dt>Ana Hizmet</dt></div><div><dd>4 adım</dd><dt>Online Randevu</dt></div></dl></div>
+          <div className="hero-gorsel" aria-hidden="true"><img className="hero-resim" src={dosyaYolu('/img/kategori/ana.svg')} alt="" /><div className="hero-kart"></div>
             <div className="hero-rozet"><strong>Anında Takvim Senkronizasyonu</strong><span>Randevunuz anında onaylanır</span></div></div></div></section>
 
-        <section className="bolum"><div className="kap"><div className="bolum-ust"><div><span className="ust-etiket">Öne Çıkan Uygulamalar</span><h2 className="bolum-baslik">Popüler Hizmetlerimiz</h2></div>
+        <section className="bolum"><div className="kap"><div className="bolum-ust"><div><span className="ust-etiket">Uzman Kadro ve Modern Cihazlar</span><h2 className="bolum-baslik">Hizmetlerimiz</h2></div>
           <Link className="baglanti" href="/hizmetler/">Tüm Hizmetleri Gör <Ikon ad="arrow" boyut={16} /></Link></div>
-          <div className="izgara dort">{one.map((h) => <HizmetKart key={h.hizmet_id} h={h} detayMetni="Detayları İncele" />)}</div></div></section>
+          <div className="izgara uc">{kategoriler.map((k, i) => <KategoriKart key={k.kategori_id} k={k} i={i} />)}</div></div></section>
 
         {kamp.length > 0 && <section className="bolum firsat"><div className="kap"><div className="firsat-serit"><div><span className="ust-etiket">Fırsatlar</span><h2>{kamp[0].kampanya_adi}</h2>
           <p>{kamp[0].icerik_aciklamasi}</p></div><Link className="dugme birincil" href="/kampanyalar/">Fırsatları Keşfet</Link></div></div></section>}
 
-        {galeri.length > 0 && <section className="bolum"><div className="kap"><div className="bolum-ust"><div><span className="ust-etiket">Öncesi / Sonrası</span><h2 className="bolum-baslik">Uygulama Galerisi</h2></div>
+        {<section className="bolum"><div className="kap"><div className="bolum-ust"><div><span className="ust-etiket">Öncesi / Sonrası</span><h2 className="bolum-baslik">Uygulama Galerisi</h2></div>
           <Link className="baglanti" href="/galeri/">Galeriyi Gör <Ikon ad="arrow" boyut={16} /></Link></div>
-          <div className="izgara uc">{galeri.slice(0, 3).map((g) => <Karsilastir key={g.gorsel_id} g={g} />)}</div><YasalUyari /></div></section>}
+          <div className="izgara iki">{galeriTek(galeri, kategoriler).slice(0, 2).map((g) => <Karsilastir key={g.gorsel_id} g={g} />)}</div><YasalUyari /></div></section>}
 
         <section className="bolum"><div className="kap ekip-serit kart"><div><span className="ust-etiket">Uzman Kadro</span><h2>Sertifikalı Uzmanlarımızla Tanışın</h2>
           <p>Hizmetinize uygun uzmanı seçin veya sistem sizin için en uygun uzmanı atasın.</p></div><Link className="dugme ikincil" href="/kadromuz/">Ekibimizi Tanıyın</Link></div></section>
@@ -69,15 +71,30 @@ export function Anasayfa() {
 
 /* ================================================================ HİZMET KATALOĞU */
 export function Hizmetler() {
-  const { kategoriler } = useUyg();
+  const { kategoriler, randevuBaslat } = useUyg();
   const sec = Number(useSearchParams().get('kategori')) || 0;
-  const d = useVeri(() => api('/services?pageSize=100' + (sec ? `&categoryId=${sec}` : '')), [sec]);
-  return (
+  const kat = kategoriler.find((k) => k.kategori_id === sec);
+  const i = kategoriler.findIndex((k) => k.kategori_id === sec);
+  const d = useVeri(() => (sec ? api(`/services?pageSize=100&categoryId=${sec}`) : Promise.resolve({ items: [] })), [sec]);
+  if (!kat) return (
     <section className="bolum"><div className="kap">
-      <header className="sayfa-ust"><span className="ust-etiket">{kategoriler.length} kategori</span><h1>Hizmet Kataloğumuz</h1></header>
-      <Cipler etiket="Hizmet kategorileri" secili={sec} tumuHref="/hizmetler/" ogeler={kategoriler.map((k) => ({ href: `/hizmetler/?kategori=${k.kategori_id}`, metin: k.kisa_ad, baslik: k.kategori_adi, secili: k.kategori_id === sec }))} />
-      <Bekle d={d}>{(v) => (v.items.length ? <div className="izgara uc">{v.items.map((h) => <HizmetKart key={h.hizmet_id} h={h} />)}</div> : <p className="bos-mesaj">Bu kategoride henüz aktif işlem bulunmamaktadır.</p>)}</Bekle>
+      <header className="sayfa-ust"><span className="ust-etiket">{kategoriler.length} hizmet</span><h1>Hizmetlerimiz</h1></header>
+      <div className="izgara uc">{kategoriler.map((k, n) => <KategoriKart key={k.kategori_id} k={k} i={n} />)}</div>
       <YasalUyari />
+    </div></section>);
+  return (
+    <section className="bolum"><div className="kap detay-kap">
+      <Link className="baglanti" href="/hizmetler/">← Tüm hizmetler</Link>
+      <div className="detay-yerlesim"><article className="kart kart-ic detay">
+        <h1>{kat.kategori_adi}</h1><p>{KAT_TANITIM[i]}</p>
+        <h2 className="mini-baslik">Bu hizmet kapsamındaki uygulamalar</h2>
+        <Bekle d={d}>{(v) => (v.items.length ? <ul className="uygulama-liste">{v.items.map((h) => (
+          <li key={h.hizmet_id}><div><strong>{h.hizmet_adi}</strong><small>{h.sure_dk} dk • {tl(h.fiyat)}</small></div>
+            <div className="uyg-eylem"><a className="baglanti" href={hizmetYolu(h)}>Detay</a><button type="button" className="dugme birincil kucuk" onClick={() => randevuBaslat({ hizmetler: [h.hizmet_id] })}>Randevu Al</button></div></li>))}</ul>
+          : <p className="bos-mesaj">Bu hizmette henüz aktif uygulama bulunmamaktadır.</p>)}</Bekle>
+        <YasalUyari />
+      </article>
+      <aside className="detay-yan"><div className={`detay-gorsel kat-${i}`}><FotoResim src={`/img/kategori/${i}.svg`} alt={`${kat.kisa_ad} görseli`} /><div className="detay-yan-rozet"><strong>{kat.kategori_adi}</strong></div></div></aside></div>
     </div></section>
   );
 }
@@ -90,9 +107,9 @@ export function HizmetDetay() {
   const d = useVeri(() => api(`/services/${id}`), [id]);
   useEffect(() => { if (d.veri) document.title = `${d.veri.hizmet_adi} | Nova Beauty`; }, [d.veri]);
   return (
-    <section className="bolum dar-orta"><div className="kap">
+    <section className="bolum"><div className="kap detay-kap">
       <Link className="baglanti" href="/hizmetler/">← Tüm hizmetler</Link>
-      <Bekle d={d}>{(h) => (<article className="kart kart-ic detay">
+      <Bekle d={d}>{(h) => (<div className="detay-yerlesim"><article className="kart kart-ic detay">
         <div className="detay-ust"><span className="rozet">{katKisa(kategoriler, h.kategori_id)}</span>
           <div className="detay-fiyat">{tl(h.fiyat)}<small>{h.sure_dk} dk • önerilen seans: {h.onerilen_seans}</small></div></div>
         <h1>{h.hizmet_adi}</h1><p>{h.aciklama}</p>
@@ -102,7 +119,10 @@ export function HizmetDetay() {
         <p className="yasal"><Ikon ad="info" boyut={16} /> {h.yasal_uyari}</p>
         <button type="button" className="dugme birincil tam" onClick={() => randevuBaslat({ hizmetler: [h.hizmet_id] })}>Bu Hizmet İçin Hemen Randevu Al →</button>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: h.hizmet_adi, description: h.aciklama, offers: { '@type': 'Offer', price: h.fiyat, priceCurrency: 'TRY' } }) }} />
-      </article>)}</Bekle>
+      </article>
+        <aside className="detay-yan"><div className={`detay-gorsel kat-${katIndeks(kategoriler, h.kategori_id)}`}><FotoResim src={`/img/kategori/${katIndeks(kategoriler, h.kategori_id)}.svg`} alt={`${katKisa(kategoriler, h.kategori_id)} görseli`} />
+          <div className="detay-yan-rozet"><strong>{h.hizmet_adi}</strong><span>{h.sure_dk} dk • {tl(h.fiyat)}</span></div></div>
+          <ul className="detay-madde"><li><Ikon ad="clock" boyut={16} /> Seans süresi {h.sure_dk} dakika</li><li><Ikon ad="sparkle" boyut={16} /> Uzman eşliğinde uygulama</li><li><Ikon ad="info" boyut={16} /> Randevudan en az 12 saat önce iptal edilebilir</li></ul></aside></div>)}</Bekle>
     </div></section>
   );
 }
@@ -147,13 +167,10 @@ export function Kampanyalar() {
 /* ================================================================ GALERİ (FR-05, FR-25) */
 export function Galeri() {
   const { kategoriler } = useUyg();
-  const sec = Number(useSearchParams().get('kategori')) || 0;
   const d = useVeri(() => api('/gallery'), []);
   return (
     <section className="bolum"><div className="kap"><header className="sayfa-ust"><span className="ust-etiket">Öncesi / Sonrası</span><h1>Uygulama Galerisi</h1></header>
-      <Cipler etiket="Galeri kategorileri" secili={sec} tumuHref="/galeri/" ogeler={kategoriler.map((k) => ({ href: `/galeri/?kategori=${k.kategori_id}`, metin: k.kisa_ad, baslik: k.kategori_adi, secili: k.kategori_id === sec }))} />
-      <Bekle d={d}>{(liste) => { const l = sec ? liste.filter((g) => g.kategori_id === sec) : liste;
-        return l.length ? <div className="izgara uc">{l.map((g) => <Karsilastir key={g.gorsel_id} g={g} />)}</div> : <p className="bos-mesaj">Bu kategoride henüz yayınlanmış görsel bulunmamaktadır.</p>; }}</Bekle>
+      <Bekle d={d}>{(liste) => <div className="izgara iki">{galeriTek(liste, kategoriler).map((g) => <Karsilastir key={g.gorsel_id} g={g} />)}</div>}</Bekle>
       <YasalUyari /></div></section>
   );
 }
