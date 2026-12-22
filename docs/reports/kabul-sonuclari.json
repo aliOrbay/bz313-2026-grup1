@@ -1,0 +1,345 @@
+[
+ {
+  "kod": "A01",
+  "gereksinim": "Ödev3 §3.1",
+  "ne": "Tasarımdaki 29 API ucunun tamamı mevcut",
+  "durum": "GEÇTİ",
+  "ayrinti": "[]"
+ },
+ {
+  "kod": "A02",
+  "gereksinim": "Ödev3 §3.2",
+  "ne": "Hata gövdesi {error:{code,message,details}} biçiminde",
+  "durum": "GEÇTİ",
+  "ayrinti": "{'error': {'code': 'UNAUTHORIZED', 'message': 'Bu işlem için oturum açmalısınız.', 'details': []}}"
+ },
+ {
+  "kod": "A03",
+  "gereksinim": "Ödev3 §3.1",
+  "ne": "Şifre sıfırlama talebi 202 döner",
+  "durum": "GEÇTİ",
+  "ayrinti": "202 {'mesaj': 'Bu e-posta adresiyle kayıtlı bir hesap varsa sıfırlama bağlantısı gönderildi.'}"
+ },
+ {
+  "kod": "A04",
+  "gereksinim": "Ödev3 §3.1",
+  "ne": "Listeleme uçları sayfalama destekler",
+  "durum": "GEÇTİ",
+  "ayrinti": "['items', 'page', 'pageSize', 'total']"
+ },
+ {
+  "kod": "B01",
+  "gereksinim": "FR-01",
+  "ne": "6 kategori ve 28 hizmet listelenir",
+  "durum": "GEÇTİ",
+  "ayrinti": "(6, 28)"
+ },
+ {
+  "kod": "B02",
+  "gereksinim": "FR-02/25",
+  "ne": "Hizmet detayı gerekli alanları ve yasal uyarıyı içerir",
+  "durum": "GEÇTİ",
+  "ayrinti": "[]"
+ },
+ {
+  "kod": "B03",
+  "gereksinim": "FR-03",
+  "ne": "Öne çıkan hizmet sayısı 4–6 aralığında",
+  "durum": "GEÇTİ",
+  "ayrinti": "4"
+ },
+ {
+  "kod": "B04",
+  "gereksinim": "FR-04",
+  "ne": "Yalnızca aktif ve tarihi geçerli kampanyalar listelenir",
+  "durum": "GEÇTİ",
+  "ayrinti": "['Hoş Geldin Fırsatı', 'Gelin Paketi Fırsatı']"
+ },
+ {
+  "kod": "B05",
+  "gereksinim": "FR-05/21",
+  "ne": "Yayın onayı olmayan görsel galeri API'sinde görünmez",
+  "durum": "GEÇTİ",
+  "ayrinti": "8"
+ },
+ {
+  "kod": "B06",
+  "gereksinim": "FR-21",
+  "ne": "Yayın onayı işaretlenmeden galeriye görsel eklenemez",
+  "durum": "GEÇTİ",
+  "ayrinti": "422 {'error': {'code': 'VALIDATION_ERROR', 'message': 'Müşteriden yazılı KVKK ve yayın onam formu alındığını onaylamadan görsel yayınlanamaz.', 'details': []}}"
+ },
+ {
+  "kod": "B07",
+  "gereksinim": "FR-06",
+  "ne": "Uzman listesi unvan/deneyim/uzmanlık/sertifika/fotoğraf alanlarını sunar",
+  "durum": "GEÇTİ",
+  "ayrinti": "['uzman_id', 'ad_soyad', 'unvan', 'deneyim_yili', 'uzmanlik_alanlari', 'biyografi', 'sertifikalar', 'fotograf_url', 'vardiya_ozeti', 'uzmanlik', 'hizmet_sayisi']"
+ },
+ {
+  "kod": "B08",
+  "gereksinim": "FR-06",
+  "ne": "Uzmanların gerçek fotoğraf ve sertifika verisi",
+  "durum": "KISMEN",
+  "ayrinti": "0/3 uzmanda fotoğraf+sertifika dolu (alan ve ekran mevcut; içerik girilmemiş)"
+ },
+ {
+  "kod": "B09",
+  "gereksinim": "FR-07/08",
+  "ne": "Google yorumları ve Instagram akışı",
+  "durum": "KISMEN",
+  "ayrinti": "Uç ve ekran var; dış servis (Google/Instagram) bağlantısı yok, veri boş döner (önbellek + yedek akış tasarımı hazır)"
+ },
+ {
+  "kod": "C01",
+  "gereksinim": "Ödev3 §4",
+  "ne": "Tasarımdaki 15 tablonun tamamı PostgreSQL'de mevcut",
+  "durum": "GEÇTİ",
+  "ayrinti": "[]"
+ },
+ {
+  "kod": "C02",
+  "gereksinim": "Ödev3 §4.1",
+  "ne": "İlişkiler yabancı anahtar kısıtlarıyla korunur",
+  "durum": "GEÇTİ",
+  "ayrinti": "18 FK"
+ },
+ {
+  "kod": "C03",
+  "gereksinim": "R-01/NFR-03",
+  "ne": "Çifte rezervasyon için kısmi UNIQUE indeks (iptal/gelmedi hariç)",
+  "durum": "GEÇTİ",
+  "ayrinti": "CREATE UNIQUE INDEX ux_randevu_slot ON public.randevular USING btree (uzman_id, randevu_tarihi, baslangic_saati) WHERE ((durum)::text <> ALL ((ARRAY['IptalEdildi'::character varying, 'Gelmedi'::character varying])::text[]))"
+ },
+ {
+  "kod": "C04",
+  "gereksinim": "Ödev3 §4.1",
+  "ne": "CHECK kısıtları (durum, saat aralığı, fiyat ≥ 0 …) tanımlı",
+  "durum": "GEÇTİ",
+  "ayrinti": "15 CHECK"
+ },
+ {
+  "kod": "C05",
+  "gereksinim": "Ödev3 §4.1",
+  "ne": "Aralık çakışması için exclusion constraint",
+  "durum": "FARKLI",
+  "ayrinti": "Tasarım 'exclusion constraint VEYA satır/uzman kilitleme' diyor; uygulama advisory kilit + işlem içi kontrol + UNIQUE indeks kullanıyor (kabul edilebilir alternatif)"
+ },
+ {
+  "kod": "C06",
+  "gereksinim": "Ödev3 §4",
+  "ne": "Zaman damgaları UTC saklama yaklaşımı",
+  "durum": "FARKLI",
+  "ayrinti": "Sütun tipi 'timestamp without time zone', değerler Europe/Istanbul yerel saatiyle yazılıyor (tasarım UTC'yi 'tercih edilmelidir' diye öneriyor)"
+ },
+ {
+  "kod": "C07",
+  "gereksinim": "KVKK notu §2/§6",
+  "ne": "kullanicilar: kvkk_onay_versiyonu ve ticari_ileti_onayi sütunları",
+  "durum": "KALDI",
+  "ayrinti": "Eksik sütunlar: ['kvkk_onay_versiyonu', 'ticari_ileti_onayi'] (docs/security/kvkk-uyumluluk-notlari.md bunları zorunlu tutuyor; Ödev 2/3 raporlarında yok)"
+ },
+ {
+  "kod": "C08",
+  "gereksinim": "KVKK notu §7",
+  "ne": "Denetim kaydı tablosu",
+  "durum": "GEÇTİ",
+  "ayrinti": "denetim_kayitlari mevcut (kim/ne zaman/hangi kaynak); parola/token yazılmıyor"
+ },
+ {
+  "kod": "D01",
+  "gereksinim": "NFR-02",
+  "ne": "Tüm parolalar bcrypt (cost ≥ 12) ile hashli, düz metin yok",
+  "durum": "GEÇTİ",
+  "ayrinti": "zayıf=0, cost={12}"
+ },
+ {
+  "kod": "D02",
+  "gereksinim": "NFR-02",
+  "ne": "/api/admin/* kimliksiz 401, üye belirteciyle 403",
+  "durum": "GEÇTİ",
+  "ayrinti": "[401, 401, 401, 401, 403, 403, 403, 403]"
+ },
+ {
+  "kod": "D03",
+  "gereksinim": "FR-16/US-11",
+  "ne": "Ön büro hizmet/kampanya/üye analizi yönetemez (403), uzman takvim yönetemez",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "D04",
+  "gereksinim": "NFR-10",
+  "ne": "Uzman yalnızca kendi takvimini görür (/expert/appointments), tüm takvime erişemez",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "D05",
+  "gereksinim": "NFR-10/TC-04",
+  "ne": "Başka üyenin randevusu ve notu 403/404 ile reddedilir (IDOR)",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "D06",
+  "gereksinim": "NFR-10",
+  "ne": "Sağlık notu yalnızca atanmış uzman ve ön büro/yönetici tarafından okunabilir",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "D07",
+  "gereksinim": "NFR-02/ADR-3",
+  "ne": "30 dakika hareketsiz oturum sunucu tarafında geçersiz olur (401)",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "D08",
+  "gereksinim": "Ödev3 §7.1",
+  "ne": "Ardışık hatalı girişte geçici kilit (429)",
+  "durum": "GEÇTİ",
+  "ayrinti": "[401, 401, 401, 401, 401, 429, 429]"
+ },
+ {
+  "kod": "D09",
+  "gereksinim": "NFR-02/Ödev3 §7.1",
+  "ne": "TLS 1.3 (HTTPS) ve Secure/HttpOnly çerez",
+  "durum": "DOĞRULANAMADI",
+  "ayrinti": "Uygulama HTTP sunar; TLS dağıtımda Nginx+Let's Encrypt ile sağlanacak (src/DEPLOY.md). Canlı sunucu olmadan test edilemez. NOVA_DEV=0 iken çerez Secure."
+ },
+ {
+  "kod": "E01",
+  "gereksinim": "FR-12/US-07",
+  "ne": "Randevu 201, Onaylandi, referans kodu NB-YYYY-NNNN, onay mesajı",
+  "durum": "GEÇTİ",
+  "ayrinti": "Randevunuz Başarıyla Oluşturuldu ve Onaylandı"
+ },
+ {
+  "kod": "E02",
+  "gereksinim": "US-07/TC-01",
+  "ne": "Dolu saate ikinci istek 409 APPOINTMENT_SLOT_UNAVAILABLE ve 'az önce doldu' uyarısı",
+  "durum": "GEÇTİ",
+  "ayrinti": "{'error': {'code': 'APPOINTMENT_SLOT_UNAVAILABLE', 'message': 'Seçtiğiniz saat dilimi az önce doldu. Lütfen güncel saatlerden birini seçin.', 'details': [], 'alternatifler': ['09:30', '10:00', '12:00', '14:00', '14:30', '15:00', '15:30', '16:00']}}"
+ },
+ {
+  "kod": "E03",
+  "gereksinim": "FR-12",
+  "ne": "Onay bildirimi kuyruğa eklenir (SMS)",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "E04",
+  "gereksinim": "US-05",
+  "ne": "Geçmiş tarih ve uzmanın çalışmadığı gün için saat listesi boş",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "E05",
+  "gereksinim": "FR-14/TC-02",
+  "ne": "11 saat kala iptal 409 CANCELLATION_WINDOW_CLOSED; mesaj salon telefonunu içerir",
+  "durum": "GEÇTİ",
+  "ayrinti": "{'error': {'code': 'CANCELLATION_WINDOW_CLOSED', 'message': 'Randevunuza 12 saatten az kaldığı için online iptal yapılamamaktadır; lütfen salonumuzla iletişime geçiniz: +90 (352) 000 00 00', 'details': [], 'telefon': '+90 (352) 000 00 00'}}"
+ },
+ {
+  "kod": "E06",
+  "gereksinim": "FR-14",
+  "ne": "12 saatten az kalan randevuda 'degistirilebilir' = false (butonlar pasif)",
+  "durum": "GEÇTİ",
+  "ayrinti": "False"
+ },
+ {
+  "kod": "E07",
+  "gereksinim": "US-10",
+  "ne": "İptalde durum IptalEdildi olur, saat takvimde yeniden açılır, satır silinmez",
+  "durum": "GEÇTİ",
+  "ayrinti": "(False, True, 'IptalEdildi')"
+ },
+ {
+  "kod": "E08",
+  "gereksinim": "FR-17/US-11",
+  "ne": "Onaylandi→Islemde→Tamamlandi geçer; Tamamlandi→IptalEdildi engellenir",
+  "durum": "GEÇTİ",
+  "ayrinti": "(200, 200, 422)"
+ },
+ {
+  "kod": "E09",
+  "gereksinim": "FR-18/R-05",
+  "ne": "Manuel randevu oluşur (201) ve aynı saati webden almayı anında engeller (409)",
+  "durum": "GEÇTİ",
+  "ayrinti": "(201, '', 409)"
+ },
+ {
+  "kod": "E10",
+  "gereksinim": "FR-20/TC-07",
+  "ne": "Fiyat değişimi eski randevuyu etkilemez; yeni randevu yeni fiyatı alır; istemci fiyatı yok sayılır; negatif fiyat reddedilir",
+  "durum": "GEÇTİ",
+  "ayrinti": "(1850.0, 1850.0, 9999.0, 422)"
+ },
+ {
+  "kod": "E11",
+  "gereksinim": "FR-19/TC-05",
+  "ne": "Uzmana izin girilince o gün web takviminde müsait saat kalmaz",
+  "durum": "GEÇTİ",
+  "ayrinti": ""
+ },
+ {
+  "kod": "E12",
+  "gereksinim": "US-15",
+  "ne": "Veri olmayan aralıkta analiz yanıtı",
+  "durum": "GEÇTİ",
+  "ayrinti": "{'bas': '2026-12-21', 'bit': '2026-12-21', 'en_cok': [], 'uye_islem': [], 'veri_var': False}"
+ },
+ {
+  "kod": "E13",
+  "gereksinim": "NFR-05/TC-06",
+  "ne": "SMS sağlayıcısı kapalıyken randevu yine de 201 ile kaydolur (graceful degradation)",
+  "durum": "GEÇTİ",
+  "ayrinti": "201"
+ },
+ {
+  "kod": "E14",
+  "gereksinim": "Ödev3 §7.3",
+  "ne": "Kritik işlemler denetim kaydına yazılır (kim/ne zaman/kaynak)",
+  "durum": "GEÇTİ",
+  "ayrinti": "12 kayıt"
+ },
+ {
+  "kod": "E15",
+  "gereksinim": "Ödev3 §7.3",
+  "ne": "Denetim kaydına parola/token/sağlık notu yazılmaz",
+  "durum": "GEÇTİ",
+  "ayrinti": "0"
+ },
+ {
+  "kod": "F01",
+  "gereksinim": "NFR-01",
+  "ne": "Müsaitlik API p95 ≤ 400 ms (50 eşzamanlı kullanıcı × 10 istek, 500 istek)",
+  "durum": "KALDI",
+  "ayrinti": "p50=454 ms, p95=663 ms, maks=5084 ms, hata=0, süre=6.5 sn"
+ },
+ {
+  "kod": "F02",
+  "gereksinim": "NFR-01/§3.1",
+  "ne": "LCP ≤ 2,5 sn (4G), Lighthouse SEO ≥ 90, 10 dk yük testi",
+  "durum": "ÖLÇÜLEMEDİ",
+  "ayrinti": "Tarayıcı/Lighthouse ve k6/JMeter bu ortamda yok; yalnızca arka uç gecikmesi ölçüldü (F01). src/betikler/yuk_testi.py ile canlıda tekrarlanmalı."
+ },
+ {
+  "kod": "G01",
+  "gereksinim": "NFR-04",
+  "ne": "pg_dump yedeği alınır; veri silindikten sonra pg_restore ile aynı kayıt sayısı geri gelir; süre RTO (1 saat) altında",
+  "durum": "GEÇTİ",
+  "ayrinti": "yedek=0.2 sn, geri yükleme=0.4 sn, randevu 18→18, rc=(0,0) "
+ },
+ {
+  "kod": "G02",
+  "gereksinim": "NFR-04",
+  "ne": "Günlük OTOMATİK yedek zamanlaması (RPO ≤ 24 sa)",
+  "durum": "KISMEN",
+  "ayrinti": "yedekle.py hazır ve çalışıyor; günlük çalıştıran zamanlanmış görev (cron/Görev Zamanlayıcı) bu depoda tanımlı değil (src/DEPLOY.md elle kurulumu anlatıyor)"
+ }
+]
